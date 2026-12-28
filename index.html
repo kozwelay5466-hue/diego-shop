@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Shop MM — Digital Store</title>
+  <style>
+    :root {
+      --bg: #0b110d;
+      --surface: #131d16;
+      --surface-2: #19261d;
+      --border: #273c2d;
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --text: #eef6f0;
+      --muted: #93a899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(11, 17, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: grid; place-items: center; color: #052e16; font-weight: 900;
+    }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 16px; cursor: pointer; position: relative;
+    }
+    .cart-count {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--accent); color: #052e16;
+      font-size: 11px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
+    }
+
+    .container { max-width: 540px; margin: 0 auto; padding: 14px 16px; }
+
+    /* Banner */
+    .banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(135deg, #132619, #0f1b13);
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      margin-bottom: 18px;
+    }
+    .banner h2 { font-size: 15px; margin-bottom: 4px; }
+    .banner p { font-size: 12px; color: var(--muted); }
+    .btn-primary {
+      background: var(--accent); color: #052e16; border: none;
+      padding: 10px 14px; border-radius: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    /* Categories */
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .cat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cat-card.active { border-color: var(--accent); background: var(--surface-2); }
+    .cat-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 22px;
+    }
+    .cat-name { font-weight: 700; font-size: 14px; }
+    .cat-sub { font-size: 12px; color: var(--muted); }
+
+    /* Products */
+    .product-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    }
+    .product-title { font-size: 14px; font-weight: 700; }
+    .product-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .price { color: var(--accent); font-weight: 700; font-size: 13px; margin-top: 4px; }
+    .btn-sm {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Checkout Form */
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; padding: 6px 2px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); font-weight: 700; }
+    .nav-btn span.ico { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">D</div>
+      <span>DIEGO SHOP</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="switchView('shop')" title="ရှာရန်">🔍</button>
+      <button class="icon-btn" onclick="switchView('cart')" title="ဈေးဝယ်ခြင်း">
+        🛍️<span class="cart-count" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="banner">
+        <div>
+          <h2>ဂိမ်းမားများအတွက် Top-up & Services</h2>
+          <p>KBZPay, WavePay, MMQR နဲ့ မှာယူနိုင်ပါတယ်</p>
+        </div>
+        <button class="btn-primary" onclick="switchView('shop')">ယခုဝယ်ပါ</button>
+      </div>
+
+      <div class="section-title">Categories</div>
+      <div class="grid-2" id="categoryGrid"></div>
+
+      <div class="section-title">လူကြိုက်များသော ပစ္စည်းများ</div>
+      <div id="featuredList"></div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="view-shop" class="view">
+      <div class="section-title">ပစ္စည်းများ</div>
+      <input type="text" id="searchInput" placeholder="ပစ္စည်းရှာရန်..." oninput="renderProducts()" style="margin-bottom:12px;" />
+      <div id="productList"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="view-cart" class="view">
+      <div class="section-title">ဈေးဝယ်ခြင်း</div>
+      <div id="cartItems" class="box">ခြင်းထဲမှာ ပစ္စည်းမရှိသေးပါ။</div>
+      <div class="box">
+        <div class="section-title" style="font-size:14px;">မှာယူမှု ဖြည့်ရန်</div>
+        <label>Roblox Username</label>
+        <input id="buyerUser" placeholder="ဥပမာ- DiegoPlayer_MM" />
+        <label>ငွေချေစနစ်</label>
+        <select id="payMethod">
+          <option>KBZPay</option>
+          <option>WavePay</option>
+          <option>MMQR</option>
+        </select>
+        <label>ငွေလွှဲ Slip (Screenshot)</label>
+        <input type="file" id="slipFile" accept="image/*" />
+        <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="placeOrder()">အော်ဒါတင်မည်</button>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="view-orders" class="view">
+      <div class="section-title">မှာယူမှုများ</div>
+      <div id="orderList"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view">
+      <div class="box">
+        <h3>ပရိုဖိုင်</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">
+          Demo Local Storage mode — နောက်ပိုင်း Firebase/Supabase နဲ့ Telegram Bot webhook ချိတ်နိုင်ပါတယ်။
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="ico">🏠</span>ပင်မ</button>
+    <button class="nav-btn" data-view="shop" onclick="switchView('shop')"><span class="ico">🗂️</span>ပစ္စည်းများ</button>
+    <button class="nav-btn" data-view="cart" onclick="switchView('cart')"><span class="ico">🛍️</span>ဈေးဝယ်ခြင်း</button>
+    <button class="nav-btn" data-view="orders" onclick="switchView('orders')"><span class="ico">🧾</span>မှာယူမှုများ</button>
+    <button class="nav-btn" data-view="profile" onclick="switchView('profile')"><span class="ico">👤</span>ပရိုဖိုင်</button>
+  </nav>
+
+  <script>
+    const categories = [
+      { id: "blox", name: "Blox Fruits", count: "104 ခု", icon: "🍎" },
+      { id: "robux", name: "Robux", count: "8 ခု", icon: "💎" },
+      { id: "forest", name: "99 Night In The Forest", count: "1 ခု", icon: "🌲" }
+    ];
+
+    const products = [
+      { id: 1, cat: "robux", name: "800 Robux (Gift/Top-up)", meta: "Instant check", price: 42000 },
+      { id: 2, cat: "robux", name: "1,700 Robux", meta: "Manual verify", price: 88000 },
+      { id: 3, cat: "blox", name: "2x Mastery Gamepass", meta: "Third Sea ready", price: 25000 },
+      { id: 4, cat: "blox", name: "Level Farming Service", meta: "Custom order", price: 15000 },
+      { id: 5, cat: "forest", name: "Starter Pack", meta: "Limited stock", price: 12000 }
+    ];
+
+    let activeCat = "all";
+    let cart = JSON.parse(localStorage.getItem("diego_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("diego_orders") || "[]");
+
+    const mmk = n => n.toLocaleString("en-US") + " MMK";
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      if (name === "cart") renderCart();
+      if (name === "orders") renderOrders();
+    }
+
+    function renderCategories() {
+      const el = document.getElementById("categoryGrid");
+      el.innerHTML = categories.map(c => `
+        <div class="cat-card ${activeCat === c.id ? "active" : ""}" onclick="selectCat('${c.id}')">
+          <div class="cat-top"><div class="cat-icon">${c.icon}</div><span>›</span></div>
+          <div class="cat-name">${c.name}</div>
+          <div class="cat-sub">${c.count}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectCat(id) {
+      activeCat = activeCat === id ? "all" : id;
+      renderCategories();
+      renderProducts();
+      switchView("shop");
+    }
+
+    function productRow(p) {
+      return `
+        <div class="product-card">
+          <div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-meta">${p.meta}</div>
+            <div class="price">${mmk(p.price)}</div>
+          </div>
+          <button class="btn-sm" onclick="addToCart(${p.id})">+ ထည့်မည်</button>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
+      const filtered = products.filter(p =>
+        (activeCat === "all" || p.cat === activeCat) &&
+        p.name.toLowerCase().includes(q)
+      );
+      document.getElementById("productList").innerHTML = filtered.map(productRow).join("") || "<p>မတွေ့ပါ။</p>";
+      document.getElementById("featuredList").innerHTML = products.slice(0, 3).map(productRow).join("");
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      localStorage.setItem("diego_cart", JSON.stringify(cart));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      document.getElementById("cartBadge").textContent = cart.length;
+    }
+
+    function renderCart() {
+      const el = document.getElementById("cartItems");
+      if (!cart.length) { el.textContent = "ခြင်းထဲမှာ ပစ္စည်းမရှိသေးပါ။"; return; }
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      el.innerHTML = cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>${i.name}</span><span>${mmk(i.price)}</span></div>`).join("") +
+        `<hr style="border-color:var(--border);margin:8px 0;"><strong>စုစုပေါင်း: ${mmk(total)}</strong>`;
+    }
+
+    function placeOrder() {
+      if (!cart.length) return alert("အရင် ပစ္စည်းထည့်ပါ။");
+      const username = document.getElementById("buyerUser").value.trim() || "Unknown";
+      const method = document.getElementById("payMethod").value;
+      const slipName = document.getElementById("slipFile").files[0]?.name || "Slip မတင်ရသေး";
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      orders.unshift({ id: "ORD-" + Date.now().toString().slice(-5), username, method, slipName, total, status: "Pending Verify" });
+      localStorage.setItem("diego_orders", JSON.stringify(orders));
+      cart = [];
+      localStorage.setItem("diego_cart", "[]");
+      updateBadge();
+      switchView("orders");
+    }
+
+    function renderOrders() {
+      const el = document.getElementById("orderList");
+      if (!orders.length) { el.innerHTML = `<div class="box">မှာယူမှု မရှိသေးပါ။</div>`; return; }
+      el.innerHTML = orders.map(o => `
+        <div class="box">
+          <strong>${o.id}</strong> — <span style="color:var(--accent);">${o.status}</span>
+          <div class="product-meta">User: ${o.username} | ${o.method} | ${mmk(o.total)}</div>
+          <div class="product-meta">Slip: ${o.slipName}</div>
+        </div>
+      `).join("");
+    }
+
+    renderCategories();
+    renderProducts();
+    updateBadge();
+  </script>
+</body>
+</html>
